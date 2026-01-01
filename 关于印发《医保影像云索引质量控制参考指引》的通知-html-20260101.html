@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>关于印发《医保影像云索引质量控制参考指引》的通知</title>
+    <style>
+        body {
+            font-family: "SimSun", serif;
+            margin: 20px;
+            line-height: 1.5;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .meta {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .content {
+            font-size: 16px;
+            text-indent: 2em;
+            margin-bottom: 15px;
+        }
+        .section {
+            margin-top: 25px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .subsection-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+        .list-item {
+            margin-bottom: 8px;
+        }
+        .footer {
+            text-align: center;
+            font-size: 14px;
+            color: #333;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">关于印发《医保影像云索引质量控制参考指引》的通知</div>
+        <div class="meta">作者: 国家医保局</div>
+        <div class="meta">发布时间: 2025年12月11日 08:00</div>
+        <div class="meta">发布地点: 北京</div>
+    </div>
+
+    <div class="content">
+        关于印发《医保影像云索引质量控制参考指引》的通知<br>
+        各省、自治区、直辖市及新疆生产建设兵团医保局:<br>
+        近期，全国医保影像索引上传速度与规模持续提升，数据归集已超 1.99亿条，成效显著。为进一步提升数据上传的一致性、完整性、规范性以及链接有效性，为后续医保影像云多场景应用、跨区域数据共享、医保精细化管理等工作筑牢基础，现将《医保影像云索引质量控制参考指引》(下称《指引》)印发给大家，请积极指导各统筹地区参照《指引》，持续提升医保影像云索引质量。<br>
+        国家医保局大数据中心<br>
+        2025年12月5日
+    </div>
+
+    <div class="section">
+        <div class="section-title">医保影像云索引质量控制参考指引</div>
+        <div class="content">
+            为进一步提升数据上传的一致性、完整性、规范性以及链接有效性,特制定本数据质控指引,为后续医保影像云索引数据质量的持续优化提供标准化规范与明确遵循,确保影像云跨区域调阅工作依托高质量数据平稳推进。
+        </div>
+
+        <div class="subsection-title">一、数据质量常见问题分类</div>
+        <div class="subsection-title">(一)数据一致性校验问题</div>
+        <div class="list-item">1.字典表使用不统一<br>
+        部分字段编码与国家平台数仓字典表不一致，习惯沿用其他系统编码标准，导致数据匹配失败。<br>
+        如:索引ID:202509170003316114708033370000，索引编号01-140322197102222411-20250916100314-CS0000000000-000000000-12140000405704540U，上传人员证件类型值为“01”，国家平台数仓字典表中无类型为01的字典。</div>
+        <div class="list-item">2.编码填写不规范<br>
+        未严格按照字典库数值代码填写字段内容，存在直接填写中文文本替代编码的情况。<br>
+        如:索引ID:202507301434442038400633370000，索引编号01-14011219730613302X-20250724153112-CS0000000000-000000000-12140000405703337X, 上传性别值为“女”,规范要求字典库数值代码为01、02、09。</div>
+        <div class="list-item">3.代码匹配无效<br>
+        关键代码(如开单医师代码)未在对应信息表中存在有效匹配记录，存在错填、漏填、乱填现象。<br>
+        如:索引 ID: 202508250633543951554833370000，索引编号111-410102195404122547-20250604084512-0000000000000-0000000-91410000MA9NFFXW94，上传开单医师代码值为“4556”，不是医保贯标的医师代码。</div>
+        <div class="list-item">4.旧版编码未更新<br>
+        部分历史数据仍沿用旧版区划代码，未同步更新为现行标准编码。<br>
+        如:索引ID:202508261233124181972133370000，索引编号111-532728199409181224-20250730093014-000000000000000-0000000-12532728432455578P，上传检查医保区划值为“无”，不是现行的标准医保区划编码。</div>
+        <div class="list-item">5.测试数据未清理<br>
+        存在少量测试产生的非正式数据，未及时剔除，影响整体数据规范性。</div>
+
+        <div class="subsection-title">(二)格式规范性问题</div>
+        <div class="list-item">1.证件号码格式错误<br>
+        部分证件号码不符合对应证件类型的长度与字符规范，出现无效填写情况。</div>
+        <div class="list-item">2.日期逻辑存在异常<br>
+        少量数据存在上传日期早于检查日期的逻辑错误。</div>
+        <div class="list-item">3.社会信用代码不规范<br>
+        存储机构统一社会信用代码存在长度不符、含小写字母、未通过校验规则等格式问题。</div>
+        <div class="list-item">4.索引号编制不规范<br>
+        个别数据未按编码规则编制医保影像云索引号，或索引号与对应字段值不一致。</div>
+
+        <div class="subsection-title">(三)链接有效性问题</div>
+        <div class="list-item">1.链接可访问性差<br>
+        检查报告访问链接、影像图片下载地址、影像资料访问链接存在部分或全部无法访问的情况，主要原因包括网络链接错误、服务器内部错误、地址有误、文件移除、服务器连接失败、域名访问异常等。</div>
+        <div class="list-item">2.信息安全存在隐患<br>
+        部分链接存在信息泄露风险，可通过链接获取敏感机构信息，需紧急处置。</div>
+
+        <div class="subsection-title">(四)整体质控管理问题</div>
+        <div class="list-item">1.分级审核机制缺失<br>
+        医疗机构数据上传前校验不严格，省级层面缺乏有效的预审拦截机制，导致大量不合规数据流入系统。</div>
+        <div class="list-item">2.数据流转周期过长<br>
+        部分地区历史数据梳理上传进度缓慢，数据从产生到上传至云端的间隔时间过长，影响数据时效性。</div>
+
+        <div class="subsection-title">二、数据质控实施建议</div>
+        <div class="list-item">(一)统一字典表标准<br>
+        全面同步国家平台数仓字典表，明确各字段编码规则，严禁沿用旧版编码或自定义编码，组织开展字典表使用培训，确保相关工作人员熟练掌握编码规范。涉及字段包括:人员证件类型(pscnCertType)、性别(gend)、检查医保区划代码(examAdmdvs)、影像检查类型代码(imgExamType)、检查部位代码(examPart)、检查方式(examWay)、检查医院等级(hospLv)。</div>
+        <div class="list-item">(二)建立数据校验机制<br>
+        医保部门要指导定点医疗机构上传数据前对关键代码进行预校验，上传至国家医保信息平台时进行再校验，确保与对应信息表中的有效代码完全匹配，杜绝无效代码上传。涉及字段包括:定点医药机构代码(fixmedinsCode)、定点医药机构名称(fixmedinsName)、检查医生代码(examDrCode)、开单医师代码(bilgDrCode)、报告医疗机构代码(rpotMedinsCode)、审核医疗机构代码(chkMedinsCode)、二审医疗机构代码(sdryChkMedinsCode)、医疗技师代码(medTecnCode)、报告医师代码(rpotDrCode)、审核医师代码(chkDrCode)、二审医师代码(sdryChkDrCode)、医疗目录编码(medListCodg)。</div>
+        <div class="list-item">(三)开展历史数据清理<br>
+        尽快清理测试产生的非正式数据，确保数据准确性。涉及字段包括:检查医保区划代码(examAdmdvs)。</div>
+        <div class="list-item">(四)细化格式校验规则<br>
+        在数据采集系统中嵌入格式自动校验功能，对证件号码、社会信用代码、索引号等字段的长度、字符类型、编制规则进行实时校验，自动拦截不合规数据并提示修正。</div>
+        <div class="list-item">(五)纠正日期逻辑错误<br>
+        优化系统时间校验功能，杜绝上传日期早于检查日期的逻辑错误;建立数据上传时限要求，缩短数据流转周期，明确历史数据上传进度时间表，提升数据时效性。</div>
+
+        <div class="subsection-title">三、建立数据质控长效机制</div>
+        <div class="list-item">(一)建立常态化核查机制<br>
+        省级医保部门要对索引链接有效性以及安全性开展定期核查，对上传数据量较大的地区按比例开展抽查，数据量较小的地区实现全覆盖核查。对无法访问的链接建立溯源整改台账，明确整改时限与责任主体。对存在信息泄露风险的链接重点处理，建立链接访问权限管控机制，防范敏感信息外泄。</div>
+        <div class="list-item">(二)加强培训与系统支撑<br>
+        省级医保部门要编制数据上传操作手册与常见问题解答，开展全省范围内的专项培训，初期覆盖二级及以上公立医疗机构，逐步拓展至所有定点医疗机构。推动影像云系统与国家平台数据标准同步更新，优化系统校验与预警功能，从源头减少错误数据。</div>
+    </div>
+
+</body>
+</html>

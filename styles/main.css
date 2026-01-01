@@ -1,0 +1,114 @@
+/* main.css - 第四期简报统一版式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "Microsoft YaHei", "SimSun", serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.8;
+    padding: 20px;
+}
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #667eea;
+}
+.header h1 {
+    font-size: 24px;
+    color: #222;
+    margin-bottom: 10px;
+}
+.meta-info {
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.document-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.section {
+    margin-bottom: 30px;
+}
+.section h2 {
+    font-size: 20px;
+    color: #667eea;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+.section h3 {
+    font-size: 18px;
+    margin: 20px 0 10px;
+    color: #444;
+}
+.section p {
+    margin-bottom: 15px;
+    text-indent: 2em;
+}
+.section .no-indent {
+    text-indent: 0;
+}
+.signatures {
+    margin-top: 30px;
+    font-size: 14px;
+}
+.signatures p {
+    text-indent: 0;
+    margin-bottom: 5px;
+}
+.attachment-section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px dashed #ccc;
+}
+.attachment-section h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #667eea;
+}
+.attachment-links .btn {
+    display: inline-block;
+    background: #667eea;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-right: 10px;
+    transition: background 0.3s;
+}
+.attachment-links .btn:hover {
+    background: #764ba2;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background: #f2f2f2;
+}
+@media (max-width: 768px) {
+    .document-container {
+        padding: 20px;
+    }
+    .header h1 {
+        font-size: 20px;
+    }
+}

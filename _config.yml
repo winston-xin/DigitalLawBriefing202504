@@ -1,0 +1,71 @@
+# Jekyll Configuration for Digital Law Briefing 2025 Q4
+# GitHub Pages Deployment Configuration
+
+name: Digital Law Briefing 2025 Q4
+description: 数字政策与法规简报 - 2025年第4期，专注于数据基础设施建设与行业数字化深化应用
+url: https://[your-username].github.io/DigitalLawBriefing202504
+baseurl: ""
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:title/
+
+# Plugins
+gems:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-feed
+
+# Exclude from processing
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - README.md
+  - package.json
+  - package-lock.json
+
+# SEO Settings
+title: 数字政策与法规简报 - 2025年第4期
+author:
+  name: 辽宁省律师协会数字法治与数字经济专业委员会
+  email: support@digitallaw.gov.cn
+
+# Social Media
+github_username: [your-github-username]
+twitter_username: [your-twitter-handle]
+
+# Defaults
+defaults:
+  -
+    scope:
+      path: ""
+    values:
+      author: 辽宁省律师协会数字法治与数字经济专业委员会
+      layout: default
+      
+# Pagination (if needed)
+paginate: 10
+paginate_path: "/page/:num/"
+
+# Custom collections if needed
+collections:
+  policies:
+    output: true
+    permalink: /policies/:path/
+    
+# Markdown processing
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  
+# Timezone
+timezone: Asia/Shanghai
+
+# Future posts
+future: false
